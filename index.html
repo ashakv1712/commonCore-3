@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Strive Math · Grade 8 Curriculum</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --coral:   #E8420A;
+  --teal:    #00C896;
+  --amber:   #F5A623;
+  --blue:    #4A8FFF;
+  --purple:  #C44DFF;
+  --navy:    #060D1C;
+  --navy2:   #0A1528;
+  --navy3:   #0F1E36;
+  --navy4:   #162540;
+  --border:  #1A2E4A;
+  --border2: #243D5C;
+  --text1:   #EEF4FF;
+  --text2:   #94AECB;
+  --text3:   #4A6A8A;
+  --font:    'DM Sans', sans-serif;
+  --mono:    'DM Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  background: var(--navy);
+  color: var(--text1);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* ─── NOISE TEXTURE OVERLAY ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.022;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── LAYOUT ─── */
+.page { max-width: 900px; margin: 0 auto; padding: 0 24px 80px; position: relative; z-index: 1; }
+
+/* ─── HEADER ─── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 0 0;
+  margin-bottom: 32px;
+}
+.logo { height: 30px; width: auto; display: block; }
+.header-right { display: flex; align-items: center; gap: 12px; }
+.grade-pill {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text3);
+  background: var(--navy3);
+  border: 0.5px solid var(--border);
+  border-radius: 100px;
+  padding: 5px 14px;
+}
+.standard-pill {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--teal);
+  background: rgba(0,200,150,0.08);
+  border: 0.5px solid rgba(0,200,150,0.2);
+  border-radius: 100px;
+  padding: 5px 12px;
+}
+
+/* ─── HERO STRIP ─── */
+.hero {
+  background: var(--navy3);
+  border: 0.5px solid var(--border);
+  border-radius: 20px;
+  padding: 32px 36px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 240px; height: 240px;
+  background: radial-gradient(circle, rgba(232,66,10,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: 30%;
+  width: 180px; height: 180px;
+  background: radial-gradient(circle, rgba(0,200,150,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-text { position: relative; z-index: 1; }
+.hero-eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--coral);
+  margin-bottom: 8px;
+}
+.hero-title {
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--text1);
+  line-height: 1.2;
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+}
+.hero-title strong { font-weight: 600; }
+.hero-sub { font-size: 13px; color: var(--text3); font-weight: 400; }
+.hero-stats { display: flex; gap: 24px; position: relative; z-index: 1; flex-shrink: 0; }
+.stat { text-align: right; }
+.stat-num { font-size: 26px; font-weight: 600; color: var(--text1); line-height: 1; margin-bottom: 3px; letter-spacing: -0.02em; }
+.stat-label { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* ─── DOMAIN FILTER TABS ─── */
+.domain-nav {
+  display: flex;
+  gap: 6px;
+  padding: 16px 0 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.domain-nav::-webkit-scrollbar { display: none; }
+.nav-tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: 0.5px solid var(--border);
+  background: transparent;
+  color: var(--text3);
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+  letter-spacing: 0.01em;
+}
+.nav-tab:hover { background: var(--navy3); color: var(--text2); border-color: var(--border2); }
+.nav-tab.active { background: var(--navy3); color: var(--text1); border-color: var(--border2); }
+.nav-tab.active .nav-dot { opacity: 1; transform: scale(1); }
+.nav-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; opacity: 0.5; transform: scale(0.8); transition: all 0.18s; }
+.nav-count { font-size: 10px; color: var(--text3); background: var(--navy4); border-radius: 4px; padding: 1px 5px; margin-left: 2px; }
+.nav-tab.active .nav-count { color: var(--text2); }
+
+/* ─── DOMAIN SECTIONS ─── */
+.domains { display: flex; flex-direction: column; gap: 8px; }
+
+.domain-block {
+  background: var(--navy2);
+  border: 0.5px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.domain-block:hover { border-color: var(--border2); }
+.domain-block.is-active { border-color: var(--border2); }
+
+.domain-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s;
+}
+.domain-header:hover { background: rgba(255,255,255,0.02); }
+
+.domain-accent {
+  width: 4px;
+  border-radius: 2px;
+  height: 36px;
+  flex-shrink: 0;
+  transition: height 0.2s;
+}
+.domain-block.is-open .domain-accent { height: 44px; }
+
+.domain-icon-wrap {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 18px;
+}
+.domain-meta { flex: 1; min-width: 0; }
+.domain-name { font-size: 15px; font-weight: 600; color: var(--text1); margin-bottom: 2px; }
+.domain-desc { font-size: 12px; color: var(--text3); }
+.domain-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+.domain-code {
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+}
+.domain-badge {
+  font-size: 11px;
+  color: var(--text3);
+  background: var(--navy4);
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  padding: 3px 10px;
+}
+.chevron {
+  width: 16px; height: 16px;
+  color: var(--text3);
+  transition: transform 0.28s cubic-bezier(0.4,0,0.2,1), color 0.2s;
+  flex-shrink: 0;
+}
+.domain-block.is-open .chevron { transform: rotate(180deg); color: var(--text2); }
+
+/* ─── OUTCOMES LIST ─── */
+.outcomes-wrap {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.45s cubic-bezier(0.4,0,0.2,1);
+}
+.outcomes-inner { padding: 0 24px 20px; }
+.outcomes-divider {
+  height: 0.5px;
+  background: var(--border);
+  margin-bottom: 16px;
+}
+
+/* ─── OUTCOME ROW ─── */
+.outcome-row {
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 6px;
+  overflow: hidden;
+  transition: border-color 0.18s;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.18s;
+}
+.outcome-row.revealed { opacity: 1; transform: translateY(0); }
+.outcome-row:hover { border-color: var(--border2); }
+.outcome-row.is-open { border-color: var(--border2); }
+
+.outcome-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  cursor: pointer;
+  user-select: none;
+}
+.outcome-index {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text3);
+  width: 22px;
+  flex-shrink: 0;
+  text-align: center;
+}
+.outcome-bullet { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.outcome-title { flex: 1; font-size: 13px; font-weight: 500; color: var(--text2); line-height: 1.4; }
+.outcome-row.is-open .outcome-title { color: var(--text1); }
+.outcome-row:hover .outcome-title { color: var(--text1); }
+.outcome-expand-icon {
+  width: 20px; height: 20px;
+  border-radius: 6px;
+  background: var(--navy4);
+  border: 0.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+.outcome-row.is-open .outcome-expand-icon { background: var(--navy3); border-color: var(--border2); }
+.expand-cross {
+  width: 10px; height: 10px;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.expand-cross::before, .expand-cross::after {
+  content: '';
+  position: absolute;
+  background: var(--text3);
+  border-radius: 1px;
+  transition: all 0.22s;
+}
+.expand-cross::before { width: 10px; height: 1.5px; }
+.expand-cross::after  { width: 1.5px; height: 10px; }
+.outcome-row.is-open .expand-cross::before { background: var(--text2); }
+.outcome-row.is-open .expand-cross::after  { background: var(--text2); transform: rotate(90deg); opacity: 0; }
+
+/* ─── SUB-SKILLS PANEL ─── */
+.sub-panel {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+.sub-inner {
+  padding: 0 16px 14px 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sub-desc {
+  font-size: 12.5px;
+  color: var(--text2);
+  line-height: 1.6;
+  padding-bottom: 8px;
+  border-bottom: 0.5px solid var(--border);
+  margin-bottom: 4px;
+}
+.sub-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.sub-tag {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 11px;
+  border-radius: 8px;
+  border: 0.5px solid;
+  letter-spacing: 0.01em;
+  transition: all 0.15s;
+  cursor: default;
+}
+.sub-tag:hover { filter: brightness(1.2); }
+.sub-tag-label { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; color: var(--text3); }
+
+/* ─── FOOTER ─── */
+.footer {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 0.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer-left { font-size: 11px; color: var(--text3); }
+.footer-right { font-size: 11px; color: var(--text3); font-family: var(--mono); }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(16px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.domain-block { animation: fadeUp 0.4s ease both; }
+.domain-block:nth-child(1) { animation-delay: 0.05s; }
+.domain-block:nth-child(2) { animation-delay: 0.10s; }
+.domain-block:nth-child(3) { animation-delay: 0.15s; }
+.domain-block:nth-child(4) { animation-delay: 0.20s; }
+.domain-block:nth-child(5) { animation-delay: 0.25s; }
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="header">
+    <img class="logo" src="data:image/png;base64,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" alt="Strive Math"/>
+    <div class="header-right">
+      <span class="grade-pill">Grade 8</span>
+      <span class="standard-pill">CCSS · Mathematics</span>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-text">
+      <div class="hero-eyebrow">Curriculum Overview</div>
+      <div class="hero-title"><strong>Grade 8</strong> Learning Outcomes</div>
+      <div class="hero-sub">Common Core State Standards · Mathematics</div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Domains</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">39</div>
+        <div class="stat-label">Outcomes</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100+</div>
+        <div class="stat-label">Sub-skills</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOMAIN NAV -->
+  <nav class="domain-nav" id="domainNav"></nav>
+
+  <!-- DOMAINS -->
+  <div class="domains" id="domainsContainer"></div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-left">Strive Math · Grade 8 Common Core Curriculum</div>
+    <div class="footer-right">8.NS · 8.EE · 8.F · 8.G · 8.SP</div>
+  </footer>
+
+</div>
+
+<script>
+const DOMAINS = [
+  {
+    id: 'NS', code: '8.NS', name: 'The Number System',
+    desc: 'Rational and irrational numbers, decimal expansions',
+    color: '#E8420A', bg: 'rgba(232,66,10,0.1)', icon: 'ℝ',
+    outcomes: [
+      {
+        title: 'Know and approximate irrational numbers',
+        desc: 'Understand that some numbers cannot be expressed as fractions and learn to place them on a number line using rational approximations.',
+        tags: ['Rational vs irrational','Number classification','Approximation strategies'],
+        skills: ['Identify irrational numbers (e.g. √2, π)', 'Approximate to 1 decimal place', 'Approximate to 2 decimal places', 'Compare two irrational numbers', 'Order a mix of rational and irrational numbers']
+      },
+      {
+        title: 'Locate irrationals on a number line',
+        desc: 'Use rational approximations to place irrational numbers between consecutive integers or tenths on a number line.',
+        tags: ['Number line','Visual estimation','Rational approximation'],
+        skills: ['Place between consecutive integers', 'Place between consecutive tenths', 'Estimate from a number line', 'Use a calculator to verify placement']
+      },
+      {
+        title: 'Compare sizes using rational approximations',
+        desc: 'Use decimal approximations to compare and order irrational numbers in real-world and mathematical contexts.',
+        tags: ['Comparison','Ordering','Decimal approximation'],
+        skills: ['Use inequality symbols (<, >, =)', 'Order a set of irrational numbers', 'Compare irrational expressions', 'Apply to real-world measurements']
+      },
+      {
+        title: 'Decimal expansions and fraction conversion',
+        desc: 'Understand that every rational number has a terminating or repeating decimal expansion and convert between forms.',
+        tags: ['Repeating decimals','Terminating decimals','Fraction conversion'],
+        skills: ['Convert repeating decimal to fraction', 'Identify terminating vs repeating', 'Long division to find decimal expansion', 'Recognize patterns in expansions']
+      },
+    ]
+  },
+  {
+    id: 'EE', code: '8.EE', name: 'Expressions & Equations',
+    desc: 'Exponents, scientific notation, slope, linear equations, systems',
+    color: '#00C896', bg: 'rgba(0,200,150,0.09)', icon: '=',
+    outcomes: [
+      {
+        title: 'Properties of integer exponents',
+        desc: 'Apply the laws of exponents to simplify and generate equivalent numerical and algebraic expressions, including zero and negative exponents.',
+        tags: ['Product rule','Quotient rule','Power rule','Negative exponents'],
+        skills: ['Multiply powers with same base', 'Divide powers with same base', 'Power of a power', 'Zero exponent rule', 'Negative exponent rule', 'Combine multiple exponent rules']
+      },
+      {
+        title: 'Square roots and cube roots',
+        desc: 'Use radical notation to represent solutions to x²=p and x³=p; evaluate square and cube roots of perfect values.',
+        tags: ['Square roots','Cube roots','Radical notation','Perfect squares'],
+        skills: ['Evaluate √ of perfect squares (1–225)', 'Evaluate ∛ of perfect cubes (1–512)', 'Solve x²=p for positive p', 'Solve x³=p', 'Estimate non-perfect square roots']
+      },
+      {
+        title: 'Scientific notation — write and interpret',
+        desc: 'Express and interpret very large and very small numbers using scientific notation; understand how technology displays these numbers.',
+        tags: ['Scientific notation','Powers of 10','Standard form'],
+        skills: ['Convert large numbers to sci. notation', 'Convert small numbers to sci. notation', 'Convert from sci. notation to standard', 'Interpret calculator scientific notation', 'Choose appropriate units of size']
+      },
+      {
+        title: 'Operations with scientific notation',
+        desc: 'Add, subtract, multiply, and divide numbers in scientific notation; express results in proper scientific notation form.',
+        tags: ['Multiply','Divide','Add','Subtract','Scientific notation'],
+        skills: ['Multiply numbers in sci. notation', 'Divide numbers in sci. notation', 'Add with same power of 10', 'Add with different powers of 10', 'Real-world multi-step problems']
+      },
+      {
+        title: 'Proportional relationships and slope',
+        desc: 'Graph proportional relationships; interpret the unit rate as the slope of the graph and compare two proportional relationships represented differently.',
+        tags: ['Slope','Unit rate','Proportionality','Graphing'],
+        skills: ['Calculate unit rate from a table', 'Identify slope from a graph', 'Compare two proportional relationships', 'Write equation y=kx from context', 'Interpret slope in real-world context']
+      },
+      {
+        title: 'Slope via similar triangles',
+        desc: 'Use the properties of similar triangles to explain why slope is constant between any two distinct points on a non-vertical line in the coordinate plane.',
+        tags: ['Similar triangles','Constant slope','Coordinate plane','Proof'],
+        skills: ['Identify rise and run from a graph', 'Verify slope using two different pairs of points', 'Explain slope constancy with triangles', 'Slope between any two points formula']
+      },
+      {
+        title: 'Solve linear equations in one variable',
+        desc: 'Solve linear equations with rational number coefficients; recognize when equations have one solution, infinitely many solutions, or no solution.',
+        tags: ['One solution','No solution','Infinitely many','Distributive property'],
+        skills: ['Solve with integer coefficients', 'Solve with rational coefficients', 'Solve using distributive property', 'Combine like terms first', 'Identify number of solutions', 'Write equations from word problems']
+      },
+      {
+        title: 'Understand systems of linear equations',
+        desc: 'Understand that the solution to a system is the point of intersection of the two lines; recognize consistent, inconsistent, and dependent systems.',
+        tags: ['Intersection','Consistent','Inconsistent','Dependent'],
+        skills: ['Identify solution from a graph', 'Understand what "no solution" means graphically', 'Understand infinitely many solutions graphically', 'Interpret systems in context']
+      },
+      {
+        title: 'Solve systems graphically',
+        desc: 'Estimate the solution to a system of two linear equations by graphing both lines and finding their point of intersection.',
+        tags: ['Graph two lines','Estimate intersection','Slope-intercept form'],
+        skills: ['Graph both lines in slope-intercept form', 'Estimate intersection coordinates', 'Verify solution algebraically', 'Identify parallel lines (no solution)', 'Identify same line (infinite solutions)']
+      },
+      {
+        title: 'Solve systems algebraically',
+        desc: 'Solve systems of two linear equations using substitution and elimination methods; apply to real-world problems.',
+        tags: ['Substitution','Elimination','Two variables'],
+        skills: ['Substitution method — simple', 'Substitution method — complex', 'Elimination by addition/subtraction', 'Elimination by multiplication first', 'Choose the most efficient method']
+      },
+      {
+        title: 'Real-world problems with systems',
+        desc: 'Model and solve real-world situations that lead to a system of two linear equations in two variables.',
+        tags: ['Modelling','Word problems','Two unknowns'],
+        skills: ['Set up a system from a word problem', 'Solve mixture problems', 'Solve distance/rate/time problems', 'Solve cost and revenue problems', 'Interpret the solution in context']
+      },
+    ]
+  },
+  {
+    id: 'F', code: '8.F', name: 'Functions',
+    desc: 'Defining functions, linear vs non-linear, constructing models',
+    color: '#F5A623', bg: 'rgba(245,166,35,0.09)', icon: 'f(x)',
+    outcomes: [
+      {
+        title: 'Define and identify functions',
+        desc: 'Understand that a function assigns exactly one output to each input; use function notation f(x) and determine whether a relation is a function.',
+        tags: ['Input/output','Vertical line test','Mapping diagrams','Function notation'],
+        skills: ['Identify functions from mapping diagrams', 'Identify functions from tables', 'Apply vertical line test to graphs', 'Use function notation f(x)', 'Evaluate f(x) for a given input', 'Determine domain from context']
+      },
+      {
+        title: 'Compare properties of two functions',
+        desc: 'Compare rate of change and initial values of two functions represented in different ways — algebraically, graphically, numerically, or verbally.',
+        tags: ['Rate of change','Initial value','Multiple representations'],
+        skills: ['Compare slopes from graph vs table', 'Compare slopes from equation vs graph', 'Identify greater rate of change', 'Compare y-intercepts across representations', 'Real-world comparison problems']
+      },
+      {
+        title: 'Linear functions and y = mx + b',
+        desc: 'Interpret the equation y=mx+b as defining a linear function; understand that the graph is a straight line where m is slope and b is y-intercept.',
+        tags: ['Slope-intercept form','y-intercept','Linear graph','Rate of change'],
+        skills: ['Identify slope and y-intercept from equation', 'Graph y=mx+b', 'Write equation from slope and a point', 'Write equation from two points', 'Identify parallel and perpendicular lines']
+      },
+      {
+        title: 'Identify non-linear functions',
+        desc: 'Recognize that not all functions are linear; identify non-linear functions from their equations, tables, or graphs.',
+        tags: ['Quadratic','Absolute value','Non-linear patterns','Graphs'],
+        skills: ['Identify non-linear from a table', 'Identify non-linear from a graph', 'Give examples of non-linear functions', 'Compare linear and non-linear graphs', 'Classify A=s² and V=s³']
+      },
+      {
+        title: 'Construct a function from a relationship',
+        desc: 'Build a linear function to model a relationship between two quantities; determine and interpret the rate of change and initial value from any representation.',
+        tags: ['Modelling','Real-world context','Rate of change','Initial value'],
+        skills: ['Write function from a word problem', 'Find rate of change from a table', 'Find initial value from a table', 'Interpret slope in real-world context', 'Interpret y-intercept in real-world context', 'Predict values using the function']
+      },
+      {
+        title: 'Describe and sketch functional graphs',
+        desc: 'Describe qualitatively the functional relationship between two quantities shown in a graph; sketch a graph from a verbal description.',
+        tags: ['Qualitative description','Increasing/decreasing','Sketch','Interval analysis'],
+        skills: ['Identify increasing and decreasing intervals', 'Identify constant intervals', 'Describe real-world graph stories', 'Sketch a graph from a description', 'Interpret maximum and minimum points', 'Match graphs to scenarios']
+      },
+    ]
+  },
+  {
+    id: 'G', code: '8.G', name: 'Geometry',
+    desc: 'Transformations, congruence, similarity, Pythagorean theorem, volume',
+    color: '#4A8FFF', bg: 'rgba(74,143,255,0.09)', icon: '△',
+    outcomes: [
+      {
+        title: 'Properties of rotations',
+        desc: 'Verify experimentally that rotations preserve line lengths, angle measures, and parallelism; lines map to lines and parallel lines remain parallel.',
+        tags: ['Rotation','Angle preservation','Length preservation','Centre of rotation'],
+        skills: ['Rotate a figure 90°, 180°, 270°', 'Identify the center of rotation', 'Verify lengths are preserved', 'Verify angles are preserved', 'Describe a rotation fully (center, angle, direction)']
+      },
+      {
+        title: 'Properties of reflections',
+        desc: 'Verify experimentally that reflections preserve line lengths and angle measures; lines map to lines and orientation is reversed.',
+        tags: ['Reflection','Line of reflection','Orientation','Symmetry'],
+        skills: ['Reflect across x-axis', 'Reflect across y-axis', 'Reflect across y=x', 'Reflect across any given line', 'Identify the line of reflection']
+      },
+      {
+        title: 'Properties of translations',
+        desc: 'Verify experimentally that translations preserve line lengths and angle measures; lines map to parallel lines.',
+        tags: ['Translation','Translation vector','Parallel lines','Preservation'],
+        skills: ['Translate using a vector (a, b)', 'Write the translation rule', 'Verify lengths and angles preserved', 'Identify direction and distance of translation']
+      },
+      {
+        title: 'Properties of dilations',
+        desc: 'Verify that a dilation takes a line not through the center to a parallel line; lines through the center map to themselves. Dilations preserve angle measures.',
+        tags: ['Dilation','Scale factor','Centre of dilation','Similarity'],
+        skills: ['Dilate from the origin', 'Dilate from a point other than origin', 'Find the scale factor', 'Verify angles are preserved', 'Determine if lines are parallel after dilation']
+      },
+      {
+        title: 'Congruence and rigid motions',
+        desc: 'Two figures are congruent if one can be obtained from the other by a sequence of rotations, reflections, and translations.',
+        tags: ['Congruent figures','Rigid motions','Sequence of transformations','Proof'],
+        skills: ['Determine if two figures are congruent', 'Describe the sequence of rigid motions', 'Identify corresponding parts', 'Use coordinates to verify congruence']
+      },
+      {
+        title: 'Similarity and dilations',
+        desc: 'Two figures are similar if one can be obtained from the other by a dilation (and possibly rigid motions). Use this to establish AA similarity for triangles.',
+        tags: ['Similar figures','Dilation + rigid motion','AA criterion','Scale factor'],
+        skills: ['Determine if two figures are similar', 'Find the scale factor between similar figures', 'Apply AA similarity criterion', 'Find missing side lengths using similarity', 'Describe similarity transformation sequence']
+      },
+      {
+        title: 'Angle relationships: parallel lines & transversals',
+        desc: 'Identify and use angle relationships formed when parallel lines are cut by a transversal including corresponding, alternate interior, and co-interior angles.',
+        tags: ['Corresponding angles','Alternate interior','Co-interior','Transversal'],
+        skills: ['Name angle pairs', 'Find missing angles using angle relationships', 'Prove lines are parallel from angle evidence', 'Apply in multi-step problems']
+      },
+      {
+        title: 'Angle sum of triangles',
+        desc: 'Use properties of parallel lines and transversals to establish that the interior angle sum of any triangle is 180°.',
+        tags: ['180° sum','Informal proof','Exterior angles','Triangle properties'],
+        skills: ['Find a missing angle in a triangle', 'Apply angle sum in multi-step problems', 'Use exterior angle theorem', 'Prove angle sum using parallel lines']
+      },
+      {
+        title: 'Proof of the Pythagorean theorem',
+        desc: 'Explain and understand a proof of the Pythagorean theorem (a²+b²=c²) and its converse using area models or similar triangles.',
+        tags: ['Proof','a²+b²=c²','Converse','Area model'],
+        skills: ['State the theorem correctly', 'Explain area-based proof', 'Identify the hypotenuse', 'Apply the converse to verify right angles']
+      },
+      {
+        title: 'Apply the Pythagorean theorem',
+        desc: 'Use a²+b²=c² to find unknown side lengths in right triangles; apply in 2D and 3D real-world problems.',
+        tags: ['Unknown sides','Right triangles','Real-world','2D and 3D'],
+        skills: ['Find the hypotenuse', 'Find a missing leg', 'Apply in real-world 2D context', 'Apply in 3D (diagonal of box, ladder problems)', 'Multi-step Pythagorean problems']
+      },
+      {
+        title: 'Distance in the coordinate plane',
+        desc: 'Apply the Pythagorean theorem to find the distance between two points in a coordinate system by forming a right triangle.',
+        tags: ['Distance formula','Coordinate plane','Right triangle','Midpoint'],
+        skills: ['Find distance between two points', 'Derive the distance formula', 'Find the length of a line segment on a grid', 'Apply distance in real-world map problems']
+      },
+      {
+        title: 'Volume of cones and cylinders',
+        desc: 'Know and apply the formulas V=πr²h for cylinders and V=⅓πr²h for cones to solve real-world and mathematical problems.',
+        tags: ['Cylinder volume','Cone volume','πr²h','Real-world'],
+        skills: ['Find volume of a cylinder given r and h', 'Find volume of a cone given r and h', 'Find missing dimension given volume', 'Compare volumes of cylinder and cone', 'Real-world composite problems']
+      },
+      {
+        title: 'Volume of spheres',
+        desc: 'Know and apply the formula V=⁴⁄₃πr³ to solve problems involving the volume of spheres in mathematical and real-world contexts.',
+        tags: ['Sphere volume','⁴⁄₃πr³','Real-world applications'],
+        skills: ['Find volume given radius', 'Find volume given diameter', 'Find the radius given volume', 'Compare sphere to cylinder volume', 'Multi-shape real-world problems']
+      },
+    ]
+  },
+  {
+    id: 'SP', code: '8.SP', name: 'Statistics & Probability',
+    desc: 'Scatter plots, association, line of best fit, two-way tables',
+    color: '#C44DFF', bg: 'rgba(196,77,255,0.09)', icon: '∑',
+    outcomes: [
+      {
+        title: 'Construct and read scatter plots',
+        desc: 'Construct scatter plots for bivariate measurement data; describe and interpret patterns, clusters, gaps, and outliers.',
+        tags: ['Scatter plot','Bivariate data','Clusters','Outliers','Association'],
+        skills: ['Plot bivariate data on a scatter plot', 'Describe the overall pattern', 'Identify outliers', 'Identify clusters and gaps', 'Describe direction of association (positive/negative/none)', 'Describe form (linear/non-linear)']
+      },
+      {
+        title: 'Describe patterns of association',
+        desc: 'Identify positive, negative, and no association; linear and non-linear forms; strong and weak associations in scatter plots.',
+        tags: ['Positive association','Negative association','Strong/weak','Linear form'],
+        skills: ['Identify positive vs negative association', 'Distinguish linear from non-linear association', 'Describe strength of association', 'Match scatter plots to descriptions', 'Compare two scatter plots']
+      },
+      {
+        title: 'Informally fit a line to data',
+        desc: 'Draw a line of best fit (trend line) through data; understand the line should pass through the middle of the data with roughly equal points above and below.',
+        tags: ['Line of best fit','Trend line','Informal fit','Residuals'],
+        skills: ['Draw a line of best fit by eye', 'Assess quality of fit', 'Understand the concept of residuals informally', 'Identify a poor fit vs good fit']
+      },
+      {
+        title: 'Use a linear model to make predictions',
+        desc: 'Use the equation of a linear model to solve problems; distinguish between interpolation (within data range) and extrapolation (beyond data range).',
+        tags: ['Prediction','Interpolation','Extrapolation','Linear model equation'],
+        skills: ['Write the equation of a line of best fit', 'Predict a y-value for a given x', 'Predict an x-value for a given y', 'Recognise limits of extrapolation', 'Real-world prediction problems']
+      },
+      {
+        title: 'Interpret slope and intercept of a linear model',
+        desc: 'Interpret the meaning of the slope and y-intercept of a linear model within the real-world context of the bivariate data.',
+        tags: ['Slope interpretation','Intercept interpretation','Context','Rate of change'],
+        skills: ['Interpret slope as a rate of change in context', 'Interpret y-intercept in context', 'Explain what the slope value means in words', 'Explain whether intercept is meaningful in context']
+      },
+      {
+        title: 'Two-way frequency tables',
+        desc: 'Construct and interpret two-way tables summarising data on two categorical variables collected from the same subjects.',
+        tags: ['Two-way table','Categorical data','Frequency','Joint/marginal'],
+        skills: ['Construct a two-way frequency table', 'Read joint frequencies', 'Read marginal frequencies', 'Find totals and grand total', 'Identify patterns across categories']
+      },
+      {
+        title: 'Relative frequency and association',
+        desc: 'Use relative frequencies calculated for rows or columns to describe possible associations between two categorical variables.',
+        tags: ['Relative frequency','Row proportions','Column proportions','Association'],
+        skills: ['Calculate row relative frequencies', 'Calculate column relative frequencies', 'Identify association from relative frequencies', 'Compare relative frequencies across groups', 'Draw conclusions about categorical association']
+      },
+    ]
+  }
+];
+
+let openDomain = null;
+let openOutcomes = {};
+
+function buildNav() {
+  const nav = document.getElementById('domainNav');
+  // All tab
+  const allTab = document.createElement('button');
+  allTab.className = 'nav-tab active';
+  allTab.dataset.id = 'all';
+  allTab.innerHTML = `<span>All Domains</span><span class="nav-count">${DOMAINS.length}</span>`;
+  allTab.addEventListener('click', () => filterDomains('all'));
+  nav.appendChild(allTab);
+
+  DOMAINS.forEach(d => {
+    const tab = document.createElement('button');
+    tab.className = 'nav-tab';
+    tab.dataset.id = d.id;
+    tab.innerHTML = `<span class="nav-dot" style="background:${d.color};"></span><span>${d.name}</span><span class="nav-count">${d.outcomes.length}</span>`;
+    tab.addEventListener('click', () => filterDomains(d.id));
+    nav.appendChild(tab);
+  });
+}
+
+function filterDomains(id) {
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.id === id));
+  document.querySelectorAll('.domain-block').forEach(b => {
+    b.style.display = (id === 'all' || b.dataset.id === id) ? '' : 'none';
+  });
+}
+
+function buildDomains() {
+  const container = document.getElementById('domainsContainer');
+  DOMAINS.forEach((d, di) => {
+    const block = document.createElement('div');
+    block.className = 'domain-block';
+    block.dataset.id = d.id;
+
+    // Header
+    const header = document.createElement('div');
+    header.className = 'domain-header';
+    header.innerHTML = `
+      <div class="domain-accent" style="background:${d.color};"></div>
+      <div class="domain-icon-wrap" style="background:${d.bg};">
+        <span style="font-family:var(--mono);font-size:13px;font-weight:500;color:${d.color};">${d.icon}</span>
+      </div>
+      <div class="domain-meta">
+        <div class="domain-name">${d.name}</div>
+        <div class="domain-desc">${d.desc}</div>
+      </div>
+      <div class="domain-right">
+        <span class="domain-code" style="color:${d.color};background:${d.bg};border-color:${d.color}22;">${d.code}</span>
+        <span class="domain-badge">${d.outcomes.length} outcomes</span>
+        <svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="4,6 8,10 12,6"/>
+        </svg>
+      </div>`;
+    header.addEventListener('click', () => toggleDomain(d.id));
+    block.appendChild(header);
+
+    // Outcomes wrap
+    const wrap = document.createElement('div');
+    wrap.className = 'outcomes-wrap';
+    const inner = document.createElement('div');
+    inner.className = 'outcomes-inner';
+    inner.innerHTML = '<div class="outcomes-divider"></div>';
+
+    d.outcomes.forEach((o, oi) => {
+      const row = document.createElement('div');
+      row.className = 'outcome-row';
+      row.id = `outcome-${d.id}-${oi}`;
+
+      const oh = document.createElement('div');
+      oh.className = 'outcome-header';
+      oh.innerHTML = `
+        <span class="outcome-index" style="color:${d.color};">${String(oi+1).padStart(2,'0')}</span>
+        <span class="outcome-bullet" style="background:${d.color};opacity:0.6;"></span>
+        <span class="outcome-title">${o.title}</span>
+        <span class="outcome-expand-icon"><span class="expand-cross"></span></span>`;
+      oh.addEventListener('click', (e) => { e.stopPropagation(); toggleOutcome(d.id, oi, d.color, o); });
+      row.appendChild(oh);
+
+      const sp = document.createElement('div');
+      sp.className = 'sub-panel';
+      sp.id = `sub-${d.id}-${oi}`;
+      row.appendChild(sp);
+
+      inner.appendChild(row);
+    });
+
+    wrap.appendChild(inner);
+    block.appendChild(wrap);
+    container.appendChild(block);
+  });
+}
+
+function toggleDomain(id) {
+  const block = document.querySelector(`.domain-block[data-id="${id}"]`);
+  const wrap = block.querySelector('.outcomes-wrap');
+  const isOpen = block.classList.contains('is-open');
+
+  if (isOpen) {
+    wrap.style.maxHeight = '0';
+    block.classList.remove('is-open');
+    // reset outcomes
+    block.querySelectorAll('.outcome-row').forEach(r => r.classList.remove('revealed'));
+  } else {
+    block.classList.add('is-open');
+    // measure content height
+    const inner = wrap.querySelector('.outcomes-inner');
+    wrap.style.maxHeight = inner.scrollHeight + 'px';
+    // stagger reveal
+    const rows = block.querySelectorAll('.outcome-row');
+    rows.forEach((r, i) => {
+      setTimeout(() => r.classList.add('revealed'), 60 + i * 40);
+    });
+  }
+}
+
+function toggleOutcome(domainId, outcomeIdx, color, outcome) {
+  const key = `${domainId}-${outcomeIdx}`;
+  const row = document.getElementById(`outcome-${key}`);
+  const sub = document.getElementById(`sub-${key}`);
+  const isOpen = row.classList.contains('is-open');
+
+  if (isOpen) {
+    sub.style.maxHeight = '0';
+    row.classList.remove('is-open');
+  } else {
+    // Build content if empty
+    if (!sub.querySelector('.sub-inner')) {
+      const inner = document.createElement('div');
+      inner.className = 'sub-inner';
+
+      const desc = document.createElement('p');
+      desc.className = 'sub-desc';
+      desc.textContent = outcome.desc;
+      inner.appendChild(desc);
+
+      // Tags
+      if (outcome.tags && outcome.tags.length) {
+        const tagLabel = document.createElement('div');
+        tagLabel.className = 'sub-tag-label';
+        tagLabel.textContent = 'Topics covered';
+        inner.appendChild(tagLabel);
+        const tags = document.createElement('div');
+        tags.className = 'sub-tags';
+        outcome.tags.forEach(t => {
+          const chip = document.createElement('span');
+          chip.className = 'sub-tag';
+          chip.textContent = t;
+          chip.style.cssText = `color:${color};background:${color}15;border-color:${color}30;`;
+          tags.appendChild(chip);
+        });
+        inner.appendChild(tags);
+      }
+
+      // Skills
+      if (outcome.skills && outcome.skills.length) {
+        const skillLabel = document.createElement('div');
+        skillLabel.className = 'sub-tag-label';
+        skillLabel.style.marginTop = '12px';
+        skillLabel.textContent = 'Specific skills';
+        inner.appendChild(skillLabel);
+        const skillTags = document.createElement('div');
+        skillTags.className = 'sub-tags';
+        outcome.skills.forEach(s => {
+          const chip = document.createElement('span');
+          chip.className = 'sub-tag';
+          chip.textContent = s;
+          chip.style.cssText = `color:var(--text2);background:var(--navy4);border-color:var(--border);font-weight:400;`;
+          skillTags.appendChild(chip);
+        });
+        inner.appendChild(skillTags);
+      }
+
+      sub.appendChild(inner);
+    }
+
+    row.classList.add('is-open');
+    sub.style.maxHeight = sub.scrollHeight + 800 + 'px';
+
+    // Re-measure parent wrap
+    setTimeout(() => {
+      const block = document.querySelector(`.domain-block[data-id="${domainId}"]`);
+      const wrap = block.querySelector('.outcomes-wrap');
+      const innerEl = wrap.querySelector('.outcomes-inner');
+      wrap.style.maxHeight = innerEl.scrollHeight + 'px';
+    }, 50);
+  }
+}
+
+buildNav();
+buildDomains();
+</script>
+</body>
+</html>
